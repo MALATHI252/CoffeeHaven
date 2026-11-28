@@ -1,0 +1,138 @@
+
+.login-container {
+    min-height: 85vh;
+    display: flex;
+    background-color: #f8f1e8;
+}
+
+.login-image {
+    width: 50%;
+    background-image: url('/images/Coffee-web.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.coffee-overlay {
+    background: rgba(40, 22, 12, 0.55);
+    color: white;
+    text-align: center;
+    padding: 40px;
+    width: 100%;
+}
+
+.coffee-overlay h1 {
+    font-size: 45px;
+    font-weight: bold;
+}
+
+.coffee-overlay p {
+    font-size: 18px;
+}
+
+.login-form-section {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-card h2 {
+    color: #4b2e20;
+    font-weight: bold;
+    text-align: center;
+}
+
+.login-subtitle {
+    color: #806b5c;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-card label {
+    color: #4b2e20;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.login-card .form-control {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #cbb8a5;
+}
+
+.password-toggle {
+    border: none;
+    background: none;
+    color: #8b5e3c;
+    margin-top: 8px;
+    padding: 0;
+}
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.login-options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+
+.login-options a,
+.register-text a {
+    color: #8b5e3c;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #6f432b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background-color: #4b2e20;
+}
+
+.register-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #806b5c;
+}
+
+@media (max-width: 768px) {
+    .login-container {
+        min-height: auto;
+    }
+
+    .login-image {
+        display: none;
+    }
+
+    .login-form-section {
+        width: 100%;
+        min-height: 75vh;
+        padding: 30px 20px;
+    }
+}
