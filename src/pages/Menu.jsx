@@ -5,14 +5,14 @@ function Menu({addToCart}){
             id: 1,
             name: "Cappuccino",
             description: "Rich espresso with steamed milk and foam.",
-            price: 150,
+            price: 180,
             image: "/images/cappuccino.jpg"
         },
         {
             id: 2,
             name: "Cafe Latte",
             description: "Smooth espresso blended with creamy milk.",
-            price: 180,
+            price: 200,
             image: "/images/latte.jpg"
         },
         {
