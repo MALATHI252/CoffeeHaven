@@ -1,58 +1,70 @@
+
 import { Link } from "react-router-dom";
+import "./Cart.css";
 
 function Cart({cartItems,updateQuantity,removeFromCart}){
     const totalPrice=cartItems.reduce(
         (total,item)=>total+item.price*item.quantity,0
     );
+
+    const totalItems=cartItems.reduce(
+        (total,item)=>total+item.quantity,0
+    );
+
     return(
-        <div className="container mt-5">
-            <h1 className="text-center mb-4">Your Shopping Cart</h1>
-            {cartItems.length==0?(
-                <div className="text-center">
+        <div className="cart-page">
+            <div className="container">
+                <h1 className="cart-title text-center">Your Shopping Cart</h1>
 
-    <h4>Your cart is empty!</h4>
+                {cartItems.length===0?(
+                    <div className="empty-cart">
+                        <h4>Your cart is empty!</h4>
+                        <p>Looks like you haven't added any coffee yet.</p>
+                        <Link to="/menu" className="continue-btn">
+                            Explore Our Menu
+                        </Link>
+                    </div>
+                ):(
+                    <div className="row">
+                        <div className="col-lg-8">
+                            {cartItems.map((item)=>(
+                                <div className="cart-item" key={item.id}>
+                                    <div className="row align-items-center">
+                                        <div className="col-md-4">
+                                            <h5 className="cart-product-name">{item.name}</h5>
+                                            <p className="cart-price">Price: ₹{item.price}</p>
+                                        </div>
 
-    <Link to="/menu" className="btn btn-warning mt-3">
-        Explore Our Menu
-    </Link>
+                                        <div className="col-md-4">
+                                            <button className="quantity-btn" onClick={()=>updateQuantity(item.id,-1)}>-</button>
+                                            <span className="quantity-number">{item.quantity}</span>
+                                            <button className="quantity-btn" onClick={()=>updateQuantity(item.id,1)}>+</button>
+                                        </div>
 
-</div>
-            ):(<>{cartItems.map((item)=>(
-                <div className="card mb-3"key={item.id}>
-                    <div className="card-body">
-                    <div className="row align-items-center">
-                        <div className="col-md-4">
-                            <h5>{item.name}</h5>
-                            <p>Price:  ₹{item.price}</p>
+                                        <div className="col-md-4">
+                                            <h6>Subtotal: ₹{item.price*item.quantity}</h6>
+                                            <button className="remove-btn" onClick={()=>removeFromCart(item.id)}>Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
-                        <div className="col-md-4">
-                            <button className="btn btn-secondary btn-sm"onClick={()=>updateQuantity(item.id,-1)}>
-                                -
-                            </button>
-                            <span className="mx-3">{item.quantity}</span>
-                            <button className="btn btn-secondary btn-sm"onClick={()=>updateQuantity(item.id,1)}>
-                                +</button>                        </div>
-                                <div className="col-md-4">
-                                    <h6>Subtotal: ₹{item.price * item.quantity}</h6>
-                                    <button className="btn btn-danger btn-sm"onClick={()=>removeFromCart(item.id)}>
-                                        Remove</button> 
+
+                        <div className="col-lg-4">
+                            <div className="cart-summary">
+                                <h4>Order Summary</h4>
+                                <hr/>
+                                <p>Total Items: {totalItems}</p>
+                                <h5 className="cart-total">Total: ₹{totalPrice}</h5>
+                                <Link to="/menu" className="continue-btn">
+                                    Continue Shopping
+                                </Link>
+                            </div>
                         </div>
                     </div>
-                </div>
-        </div>
-    ))}
-     <div className="text-end mt-4">
-
-    <h3>Total: ₹{totalPrice}</h3>
-
-    <Link to="/menu" className="btn btn-warning mt-3">
-        Continue Shopping
-    </Link>
-
-   </div>
-    </>
-            )}
+                )}
             </div>
+        </div>
     );
 }
 export default Cart;

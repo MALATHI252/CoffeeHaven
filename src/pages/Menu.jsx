@@ -35,12 +35,7 @@ function Menu({addToCart}){
                       <div className="col-md-4" key={coffee.id}>
                           <div className="card h-100">
                             <img src={coffee.image}className="card-img-top coffee-img"alt={coffee.name}/>
-
-           
-              
-                  
-                        
-                   <div className="card-body">
+            <div className="card-body">
                             <h5 className="card-title">{coffee.name}</h5>
                             <p className="card-text">{coffee.description}</p>
                             <h6>₹{coffee.price}</h6>
