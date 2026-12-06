@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom'
+import "./Navbar.css"
 function Navbar({cartCount}) {
   return (
-    <nav className="navbar navbar-expand-lg bg-dark">
+    <nav className="navbar navbar-expand-md navbar-dark bg-dark">
         <div className="container">
       <Link className="navbar-brand" to="/">Coffee Haven</Link>
       <button className="navbar-toggler" type="button" data-bs-toggle="collapse"
       data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false"
       aria-label="Toggle navigation">
-        <span className="navbar-toggle-icon"></span>
+        <span className="navbar-toggler-icon"></span>
       </button>
 <div className="collapse navbar-collapse"id="navbarMenu">
   <ul className="navbar-nav ms-auto">

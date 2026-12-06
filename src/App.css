@@ -96,3 +96,16 @@
 .navbar .nav-link:hover {
     color: #C58B55 !important;
 }
+.btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: black;
+    transition: all 0.3s ease;
+}
+
+.btn-warning:hover {
+    background-color: #6f3e24 !important;
+    border-color: #6f3e24 !important;
+    color: white !important;
+    transform: scale(1.05);
+}

@@ -40,7 +40,9 @@ function Menu({addToCart}){
                             <p className="card-text">{coffee.description}</p>
                             <h6 className="mb-3">₹{coffee.price}</h6>
                             
-                            <button className="btn btn-warning" onClick={() => addToCart(coffee)}>
+                            <button className="btn btn-warning" onClick={() =>{ addToCart(coffee);
+                                alert(`${coffee.name} added to cart successfully!`);
+                            }}>
                                 Add to cart
                             </button>
                         </div>
