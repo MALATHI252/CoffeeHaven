@@ -27,7 +27,7 @@ function Register(){
             return;
         }
         alert("Registration successful!");
-        alert("Registration successful!");
+       
 
         navigate('/login');
 }
@@ -40,7 +40,7 @@ function Register(){
                             <h2 className="text-center mb-4">
                              Create Account
                             </h2>
-                            <form>
+                            <form onSubmit={handleRegister}>
                                 <div className="mb-3">
                                     <label className="form-label">Full Name</label>
                                     <input type="text" className="form-control" placeholder="Enter your name" value={name} onChange={(e)=>setName(e.target.value)}required/>
