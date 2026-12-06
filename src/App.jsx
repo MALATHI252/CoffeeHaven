@@ -1,5 +1,6 @@
 import {useState} from 'react';
-import './App.css'
+import './App.css';
+import Register from './pages/Register';
 import Navbar from './components/Navbar'
 import { Routes, Route } from 'react-router-dom'
 import Login from './pages/Login';
@@ -44,6 +45,7 @@ function App() {
         removeFromCart={removeFromCart}/>}
         />
         <Route path='/login' element={<Login/>}/>
+        <Route path="/register" element={<Register />} />
       
       </Routes>
    </>

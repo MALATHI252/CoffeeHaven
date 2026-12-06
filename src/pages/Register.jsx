@@ -1,11 +1,36 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
 function Register(){
     const[name,setName]=useState('');
     const[email,setEmail]=useState('');
     const[phone,setPhone]=useState('');
     const[password,setPassword]=useState('');
+
     const[confirmPassword,setConfirmPassword]=useState('');
+    const[navigate]=useNavigate();
+    function handleRegister(event){
+        event.preventDefault();
+        if (!name || !email || !phone || !password || !confirmPassword) {
+            alert("Please fill all the fields");
+            return;
+        }
+        if (!/^[0-9]{10}$/.test(phone)) {
+            alert("Please enter a valid 10-digit phone number");
+            return;
+        }
+        if (password.length < 6) {
+            alert("Password must contain at least 6 characters");
+            return;
+        }
+        if (password !== confirmPassword) {
+            alert("Passwords do not match");
+            return;
+        }
+        alert("Registration successful!");
+        alert("Registration successful!");
+
+        navigate('/login');
+}
     return(
         <div className="container mt-5">
             <div className="row justify-content-center">
