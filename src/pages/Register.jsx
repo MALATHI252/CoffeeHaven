@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { Link,useNavigate } from "react-router-dom";
+import api from "../service/api";
 function Register(){
     const[name,setName]=useState('');
     const[email,setEmail]=useState('');
     const[phone,setPhone]=useState('');
     const[password,setPassword]=useState('');
-
+    const [loading, setLoading] = useState(false);
     const[confirmPassword,setConfirmPassword]=useState('');
-    const[navigate]=useNavigate();
-    function handleRegister(event){
+    const navigate=useNavigate();
+    async function handleRegister(event){
         event.preventDefault();
         if (!name || !email || !phone || !password || !confirmPassword) {
             alert("Please fill all the fields");
@@ -26,10 +27,27 @@ function Register(){
             alert("Passwords do not match");
             return;
         }
-        alert("Registration successful!");
-       
-
+       try{
+        setLoading(true);
+        const response=await api.post("register/",{
+            username:name.trim().replace(/\s+/g,"_"),
+            email:email,
+            phone:phone,
+            password:password
+        });
+        alert(response.data.message);
         navigate('/login');
+       }catch(error){
+        console.log(error.response?.data);
+        if(error.response?.data){
+            alert(JSON.stringify(error.response.data));
+        }else{
+            alert("Unable to connect the server.Please try again");
+        }
+
+       }finally{
+        setLoading(false);
+       }
 }
     return(
         <div className="container mt-5">
@@ -63,7 +81,7 @@ function Register(){
                                     <label className="form-label">Confirm Password</label>
                                     <input type="password" className="form-control" placeholder="Confirm password" value={confirmPassword} onChange={(e)=>setConfirmPassword(e.target.value)}required/>
                                 </div>
-                                <button type="submit" className="btn btn-dark w-100">Register</button>
+                                <button type="submit" className="btn btn-dark w-100"disabled={loading}>{loading?"Registering....":"Register"}</button>
                                 <p className="text center mt-3">Already have an account?{""}
                                     <Link to='/login'>Login</Link>
                                 </p>
