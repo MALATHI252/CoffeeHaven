@@ -1,22 +1,30 @@
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link,useNavigate } from 'react-router-dom';
+import api from '../service/api';
 import './Login.css';
 
 function Login() {
-    const [email, setEmail] = useState('');
+    const[username,setUsername]=useState("");
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
-
-    function handleLogin(event) {
+    const navigate=useNavigate();
+    async function handleLogin(event) {
         event.preventDefault();
-
-        if (email === '' || password === '') {
-            alert('Please fill all the fields');
-            return;
+        try{
+            const response=await api.post('login/',{
+                username:username,
+                password:password
+            });
+            localStorage.setItem('access', response.data.access);
+            localStorage.setItem('refresh', response.data.refresh);
+            alert('Login successful!');
+            navigate('/');
+        }catch(error){
+            console.log(error.response?.data);
+             alert('Invalid username or password.please try again');
         }
 
-        alert('Login form submitted successfully!');
     }
 
     return (
@@ -43,13 +51,13 @@ function Login() {
                     <form onSubmit={handleLogin}>
 
                         <div className="mb-3">
-                            <label>Email Address</label>
+                            <label>Username</label>
                             <input
-                                type="email"
+                                type="text"
                                 className="form-control"
-                                placeholder="Enter your email"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="Enter your username"
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
                                 required
                             />
                         </div>
