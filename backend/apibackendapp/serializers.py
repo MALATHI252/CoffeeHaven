@@ -14,7 +14,22 @@ class RegisterSerializer(serializers.ModelSerializer):
     class Meta:
         model = Customer
         fields = ['username', 'email', 'password', 'phone']
-
+    def validate_username(self,value):
+        if User.objects.filter(username=value).exists():
+            raise serializers.ValidationError("Username already exists")
+        return value
+    def validate_email(self,value):
+        if User.objects.filter(email=value).exists():
+            raise serializers.ValidationError(
+                "Email already exists"
+            )
+        return value
+    def validate_phone(self,value):
+        if not value.isdigit() or len(value)!=10:
+            raise serializers.ValidationError(
+                "enter a valid 10 digit phone number"
+            )
+        return value
     def create(self, validated_data):
         username = validated_data.pop('username')
         email = validated_data.pop('email')
@@ -32,3 +47,29 @@ class RegisterSerializer(serializers.ModelSerializer):
         )
 
         return customer
+
+class LoginSerializer(serializers.Serializer):
+
+    username = serializers.CharField()
+    password = serializers.CharField(write_only=True)
+
+    def validate(self, data):
+
+        username = data.get('username')
+        password = data.get('password')
+
+        try:
+            user = User.objects.get(username=username)
+        except User.DoesNotExist:
+            raise serializers.ValidationError(
+                "Invalid username or password"
+            )
+
+        if not user.check_password(password):
+            raise serializers.ValidationError(
+                "Invalid username or password"
+            )
+
+        data['user'] = user
+
+        return data
