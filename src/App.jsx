@@ -9,6 +9,19 @@ import Menu from './pages/Menu'
 import Cart from './pages/Cart';
 function App() {
   const [cartItems,setCartItems]=useState([]);
+  const[username,setUsername]=useState(localStorage.getItem('username')||"");
+  const isLoggedIn=Boolean(localStorage.getItem('access'));
+  function handleLogin(user){
+    localStorage.setItem('username',user);
+    setUsername(user);
+  }
+  function handleLogout(){
+    localStorage.removeItem('access');
+    localStorage.removeItem('refresh');
+    localStorage.removeItem('username');
+    setUsername('');
+    window.location.href='/';
+  }
   function addToCart(product){
     setCartItems((currentItems)=>{
       const existingItem=currentItems.find(
@@ -37,14 +50,16 @@ function App() {
     (total,item)=>total+item.quantity,0);
   
   return (
-   <><Navbar cartCount={cartCount}/><Routes>
+   <><Navbar cartCount={cartCount} username={username}
+   isLoggedIn={isLoggedIn}
+   OnLogout={handleLogout}/><Routes>
         <Route path="/" element={<Home />} />
         <Route path="/menu" element={<Menu addToCart={addToCart}/>} />
         <Route path="/cart"element={<Cart cartItems={cartItems}
         updateQuantity={updateQuantity}
         removeFromCart={removeFromCart}/>}
         />
-        <Route path='/login' element={<Login/>}/>
+        <Route path='/login' element={<Login onLoginSuccess={handleLogin}/>}/>
         <Route path="/register" element={<Register />} />
       
       </Routes>
